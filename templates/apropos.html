@@ -1,0 +1,30 @@
+{{template "entete" .}}
+<h1>À propos</h1>
+
+<section class="texte">
+  <h2>Le projet</h2>
+  <p>AutoWorld est un catalogue de voitures réalisé dans le cadre du projet <strong>DataDex : fetch &amp; show</strong>. Il récupère des données depuis une API publique et les affiche sur un site web servi par un programme <strong>Go</strong>, avec des pages en <strong>HTML</strong>, un style en <strong>CSS</strong> et un fichier <strong>JSON</strong> pour les favoris.</p>
+
+  <h2>L'API utilisée</h2>
+  <p>Les données viennent de <strong>Wikidata</strong>, la base de connaissances libre de la fondation Wikimedia, interrogée avec une requête <strong>SPARQL</strong> (service <code>query.wikidata.org</code>, sans clé d'accès). Chaque modèle (par exemple BMW M4) n'apparaît qu'une seule fois, avec sa marque, le pays de la marque, sa <strong>première année</strong> (date de création du modèle dans Wikidata) et, quand elle est connue, son année de fin de production.</p>
+
+  <h2>Les images</h2>
+  <p>Les photos viennent de <strong>Wikimedia Commons</strong>, via la propriété « image » de Wikidata. Elles sont chargées directement par ton navigateur depuis les serveurs de Wikimedia, et seulement quand elles sont visibles à l'écran. Tous les modèles n'ont pas de photo : une icône 🚗 s'affiche à la place. Chaque image reste soumise à la licence indiquée sur sa page Commons.</p>
+
+  <h2>Fonctionnalités</h2>
+  <ul>
+    <li><strong>Recherche</strong> (page Recherche) : sur la marque, le modèle, l'année et le pays, codée à la main.</li>
+    <li><strong>Filtres cumulables</strong> (page Catalogue) : marque, pays de la marque et première année (minimum / maximum).</li>
+    <li><strong>Pagination</strong> : 10, 20, 30 ou 50 résultats par page, au choix de l'utilisateur.</li>
+    <li><strong>Favoris</strong> : ajout et suppression, liste commune enregistrée dans un seul fichier <code>favoris.json</code>.</li>
+  </ul>
+  <p>Bonus : <strong>Au hasard</strong> (un modèle tiré au sort, avec les filtres du catalogue si on veut) et <strong>Comparer</strong> (deux modèles côte à côte).</p>
+  <p>La recherche, les filtres et la pagination n'utilisent aucune fonction de l'API : le programme parcourt lui-même la collection récupérée.</p>
+
+  <h2>Organisation du code</h2>
+  <p><code>api.go</code> récupère les données, <code>voitures.go</code> les stocke et sert les pages catalogue et détail, <code>recherche.go</code>, <code>filtres.go</code> et <code>pagination.go</code> contiennent les trois fonctionnalités, <code>favoris.go</code> gère le fichier JSON, et <code>main.go</code> relie le tout.</p>
+
+  <h2>Limites connues</h2>
+  <p>Wikidata est alimenté par des bénévoles : certains modèles manquent, et certaines dates ou certains pays peuvent être absents ou imprécis (la fin de production, en particulier, est souvent non renseignée). Seules 22 marques sont chargées, et les données sont rechargées depuis Wikidata à chaque démarrage du serveur.</p>
+</section>
+{{template "pied" .}}

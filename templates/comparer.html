@@ -1,0 +1,52 @@
+{{template "entete" .}}
+<h1>Comparer deux modèles</h1>
+
+<form class="filtres" method="get" action="/comparer">
+  <select name="a" aria-label="Premier modèle">
+    <option value="">Premier modèle…</option>
+    {{range .Groupes}}<optgroup label="{{.Marque}}">{{range .Voitures}}<option value="{{.ID}}" {{if eq .ID $.A.ID}}selected{{end}}>{{.Marque}} {{.Modele}}</option>{{end}}</optgroup>{{end}}
+  </select>
+
+  <span class="vs">VS</span>
+
+  <select name="b" aria-label="Deuxième modèle">
+    <option value="">Deuxième modèle…</option>
+    {{range .Groupes}}<optgroup label="{{.Marque}}">{{range .Voitures}}<option value="{{.ID}}" {{if eq .ID $.B.ID}}selected{{end}}>{{.Marque}} {{.Modele}}</option>{{end}}</optgroup>{{end}}
+  </select>
+
+  <button class="btn" type="submit">Comparer</button>
+</form>
+
+{{if .Message}}<p class="vide">{{.Message}}</p>{{end}}
+
+{{if .Lignes}}
+<p class="resume">{{.Resume}}</p>
+<div class="tableau-scroll">
+  <table class="comparaison">
+    <thead>
+      <tr>
+        <th></th>
+        <th>
+          {{if .A.ImageURL}}<img class="miniature" src="{{.A.ImageURL}}" alt="" referrerpolicy="no-referrer">{{end}}
+          <a href="/voiture/{{.A.ID}}">{{.A.Marque}} {{.A.Modele}}</a>
+        </th>
+        <th>
+          {{if .B.ImageURL}}<img class="miniature" src="{{.B.ImageURL}}" alt="" referrerpolicy="no-referrer">{{end}}
+          <a href="/voiture/{{.B.ID}}">{{.B.Marque}} {{.B.Modele}}</a>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Lignes}}
+      <tr {{if .Different}}class="diff"{{end}}>
+        <th scope="row">{{.Libelle}}</th>
+        <td>{{.A}}</td>
+        <td>{{.B}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+<p class="compteur">Les lignes en couleur sont celles où les deux modèles diffèrent. Données : Wikidata (première année = date de création du modèle).</p>
+{{end}}
+{{template "pied" .}}

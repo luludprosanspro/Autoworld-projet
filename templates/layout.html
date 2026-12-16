@@ -1,0 +1,78 @@
+{{/* Gabarit commun (Personne 2) : en-tête, pied de page, carte de voiture, pagination. */}}
+
+{{define "entete"}}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{if .Chargement}}<meta http-equiv="refresh" content="4">{{end}}
+  <title>{{.Titre}} – AutoWorld</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="entete">
+  <a class="logo" href="/">Auto<span>World</span></a>
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/catalogue">Catalogue</a>
+    <a href="/recherche">Recherche</a>
+    <a href="/comparer">Comparer</a>
+    <a href="/aleatoire">Au hasard</a>
+    <a href="/favoris">Favoris{{if .NbFavoris}} <span class="badge">{{.NbFavoris}}</span>{{end}}</a>
+    <a href="/apropos">À propos</a>
+  </nav>
+  <form class="recherche-rapide" method="get" action="/recherche">
+    <input type="search" name="q" placeholder="Rechercher une voiture…" aria-label="Rechercher">
+  </form>
+</header>
+{{if .Chargement}}<div class="banniere">Chargement des données de l'API en cours… la page se met à jour toute seule.</div>{{end}}
+<main>
+{{end}}
+
+{{define "pied"}}</main>
+<footer class="pied">
+  <p>AutoWorld – projet DataDex · données et images : Wikidata / Wikimedia Commons · favoris enregistrés côté serveur dans favoris.json</p>
+</footer>
+</body>
+</html>
+{{end}}
+
+{{define "carte"}}
+<article class="carte">
+  <a class="carte-lien" href="/voiture/{{.ID}}">
+    <div class="visuel" role="img" aria-label="{{.Marque}} {{.Modele}}">
+      {{if .ImageURL}}<img src="{{.ImageURL}}" alt="" loading="lazy" referrerpolicy="no-referrer">{{else}}<span class="visuel-vide">🚗</span>{{end}}
+    </div>
+    <span class="carte-marque">{{.Marque}}</span>
+    <h3>{{.Modele}}</h3>
+    <p class="carte-annee">Depuis {{.Annee}}{{if .Pays}} · {{.Pays}}{{end}}</p>
+  </a>
+  <form method="post" action="/favoris/toggle">
+    <input type="hidden" name="id" value="{{.ID}}">
+    {{if estFavori .ID}}
+    <button class="btn-favori actif" type="submit">★ Retirer des favoris</button>
+    {{else}}
+    <button class="btn-favori" type="submit">☆ Ajouter aux favoris</button>
+    {{end}}
+  </form>
+  <a class="lien-comparer" href="/comparer?a={{.ID}}">⇄ Comparer</a>
+</article>
+{{end}}
+
+{{/* Menu « résultats par page » : à placer dans un formulaire. Reçoit une Pagination. */}}
+{{define "choix-par-page"}}
+<select name="par_page" aria-label="Résultats par page">
+  {{range .Options}}<option value="{{.}}" {{if eq . $.ParPage}}selected{{end}}>{{.}} par page</option>{{end}}
+</select>
+{{end}}
+
+{{/* Liens de pagination. Reçoit une Pagination. */}}
+{{define "pagination"}}
+{{if gt .Total 1}}
+<nav class="pagination" aria-label="Pagination">
+  {{if .APrecedente}}<a href="{{.Precedente}}">← Précédent</a>{{end}}
+  {{range .Pages}}{{if .Courante}}<span class="courante">{{.Numero}}</span>{{else}}<a href="{{.Lien}}">{{.Numero}}</a>{{end}}{{end}}
+  {{if .ASuivante}}<a href="{{.Suivante}}">Suivant →</a>{{end}}
+</nav>
+{{end}}
+{{end}}

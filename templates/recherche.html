@@ -1,0 +1,24 @@
+{{template "entete" .}}
+<h1>Recherche</h1>
+
+<form class="filtres" method="get" action="/recherche">
+  <input type="search" name="q" value="{{.Q}}" placeholder="Marque, modèle, année ou pays (ex : peugeot 1990, citroën france)" autofocus>
+  {{template "choix-par-page" .Pagination}}
+  <button class="btn" type="submit">Rechercher</button>
+</form>
+
+{{if .Cherche}}
+<p class="compteur">{{.Pagination.NbResultats}} résultat(s) pour « {{.Q}} » – page {{.Pagination.Courante}} sur {{.Pagination.Total}}</p>
+  {{if .Voitures}}
+  <div class="grille">
+    {{range .Voitures}}{{template "carte" .}}{{end}}
+  </div>
+  {{else}}
+  <p class="vide">Aucun résultat. Essaie avec moins de mots ou une autre orthographe.</p>
+  {{end}}
+{{else}}
+<p class="vide">Saisis un mot pour lancer la recherche. Tous les mots doivent correspondre à la marque, au modèle, à la première année ou au pays.</p>
+{{end}}
+
+{{template "pagination" .Pagination}}
+{{template "pied" .}}

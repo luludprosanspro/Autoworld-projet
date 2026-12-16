@@ -1,0 +1,12 @@
+{{template "entete" .}}
+<h1>Mes favoris</h1>
+<p class="compteur">Cette liste est commune à tous les visiteurs du site et sauvegardée dans favoris.json.</p>
+
+{{if .Voitures}}
+<div class="grille">
+  {{range .Voitures}}{{template "carte" .}}{{end}}
+</div>
+{{else}}
+<p class="vide">Aucun favori pour l'instant. Va dans le <a href="/catalogue">catalogue</a> et clique sur ☆.</p>
+{{end}}
+{{template "pied" .}}

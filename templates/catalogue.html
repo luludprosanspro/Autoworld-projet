@@ -1,0 +1,42 @@
+{{template "entete" .}}
+<h1>Catalogue</h1>
+
+<form class="filtres" method="get" action="/catalogue">
+  <select name="marque" aria-label="Marque">
+    <option value="">Toutes les marques</option>
+    {{range .Marques}}<option value="{{.}}" {{if eq . $.Filtres.Marque}}selected{{end}}>{{.}}</option>{{end}}
+  </select>
+
+  <select name="pays" aria-label="Pays de la marque">
+    <option value="">Tous les pays</option>
+    {{range .ListePays}}<option value="{{.}}" {{if eq . $.Filtres.Pays}}selected{{end}}>{{.}}</option>{{end}}
+  </select>
+
+  <select name="annee_min" aria-label="Première année minimum">
+    <option value="0">1re année : min</option>
+    {{range .Annees}}<option value="{{.}}" {{if eq . $.Filtres.AnneeMin}}selected{{end}}>{{.}}</option>{{end}}
+  </select>
+
+  <select name="annee_max" aria-label="Première année maximum">
+    <option value="0">1re année : max</option>
+    {{range .Annees}}<option value="{{.}}" {{if eq . $.Filtres.AnneeMax}}selected{{end}}>{{.}}</option>{{end}}
+  </select>
+
+  {{template "choix-par-page" .Pagination}}
+
+  <button class="btn" type="submit">Appliquer</button>
+  <a class="reinit" href="/catalogue">Réinitialiser</a>
+</form>
+
+<p class="compteur">{{.Pagination.NbResultats}} résultat(s) – page {{.Pagination.Courante}} sur {{.Pagination.Total}}</p>
+
+{{if .Voitures}}
+<div class="grille">
+  {{range .Voitures}}{{template "carte" .}}{{end}}
+</div>
+{{else}}
+<p class="vide">Aucune voiture ne correspond à ces filtres.</p>
+{{end}}
+
+{{template "pagination" .Pagination}}
+{{template "pied" .}}

@@ -1,0 +1,36 @@
+{{template "entete" .}}
+<p><a class="retour" href="/catalogue">← Retour au catalogue</a></p>
+
+<section class="detail">
+  <div class="visuel visuel-detail" role="img" aria-label="{{.V.Marque}} {{.V.Modele}}">
+    {{if .V.ImageURL}}<img src="{{.V.ImageURL}}" alt="" referrerpolicy="no-referrer">{{else}}<span class="visuel-vide">🚗</span>{{end}}
+  </div>
+  <h1>{{.V.Marque}} {{.V.Modele}}</h1>
+  <dl>
+    <dt>Marque</dt>
+    <dd><a href="/catalogue?marque={{.V.Marque}}">{{.V.Marque}}</a></dd>
+    <dt>Modèle</dt>
+    <dd>{{.V.Modele}}</dd>
+    <dt>Première année</dt>
+    <dd>{{.V.Annee}}</dd>
+    <dt>Fin de production</dt>
+    <dd>{{if .V.AnneeFin}}{{.V.AnneeFin}}{{else}}non renseignée{{end}}</dd>
+    <dt>Pays de la marque</dt>
+    <dd>{{if .V.Pays}}{{.V.Pays}}{{else}}non renseigné{{end}}</dd>
+  </dl>
+
+  <form method="post" action="/favoris/toggle">
+    <input type="hidden" name="id" value="{{.V.ID}}">
+    {{if estFavori .V.ID}}
+    <button class="btn-favori actif" type="submit">★ Retirer des favoris</button>
+    {{else}}
+    <button class="btn-favori" type="submit">☆ Ajouter aux favoris</button>
+    {{end}}
+  </form>
+
+  <p class="actions-detail">
+    <a href="/comparer?a={{.V.ID}}">⇄ Comparer avec un autre modèle</a>
+    <a href="/aleatoire">🎲 Un autre modèle au hasard</a>
+  </p>
+</section>
+{{template "pied" .}}
